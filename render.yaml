@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: waqf-platform
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
