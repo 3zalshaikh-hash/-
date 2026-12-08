@@ -123,6 +123,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .res2 small{display:block;color:var(--mut);font-size:13.5px}
 .res2 li{display:grid;gap:6px}
 .mq{justify-self:start;font-size:14px;min-height:40px;padding:6px 12px;border-color:var(--gold)}
+.mrow{display:flex;flex-wrap:wrap;gap:8px}.mdone{font-size:14px;min-height:40px;padding:6px 14px;border-color:var(--ok);color:var(--ok);font-weight:600}.mdone.on{background:var(--ok);color:#fff}
 #vn{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);margin-top:6px}
 #qFb:not(:empty){margin:0 0 12px}
 @media(max-width:820px){.main .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -434,6 +435,15 @@ const ADD2={
 9:[["a","الدليل الاسترشادي لبناء نظام المخاطر المؤسسية","الهيئة العامة للأوقاف","https://www.awqaf.gov.sa/sites/default/files/2022-10/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A92_compressed.pdf"],["a","إدارة المخاطر لاستثمار وتنمية الأصول والصناديق الوقفية","د. سامي الصلاحات، المعهد الدولي للوقف الإسلامي","https://dawa.center/file/4891/download"]],
 12:[["a","معايير ESG آلية لتمويل التنمية المستدامة","د. نجوى ازهار، اتحاد الغرف العربية (عرض تقديمي)","https://unescwa.org/sites/default/files/event/materials/5.3%20ESG%20Effective%20Mechanism%20for%20Financing%20and%20Accelerating%20SDG%20Implementation%20-%20Najoua%20Zhar%20-%20Union%20of%20Arab%20Chambers.pdf"]]};
 for(const w in ADD2){RES[w]=(RES[w]||[]).concat(ADD2[w]);ADD2[w].forEach(x=>RES[16].push([x[0],x[1],"من موضوع "+w+" · "+x[2],x[3]]))}
+const ADD3={
+2:[["a","فقه الأوقاف الاستثمارية","مجلة قضاء، العدد 33: ضوابط الاستثمار في الأوقاف الاستثمارية","https://qadha.org.sa/files/shares/مجلة قضاء العدد 33 - فقه الأوقاف الاستثمارية.pdf"]],
+9:[["a","الضوابط الشرعية للاستثمار","الهيئة الخيرية الإسلامية العالمية: حفظ الأموال وتنميتها ضمن الضوابط الشرعية","https://www.iico.org/images/companies/1/كتب%20واصدارات/-الضوابط الشرعية-.pdf"]],
+10:[["a","عقد البناء والتشغيل والإعادة (BOT) في مجال الأوقاف","بحث محكّم: تطبيقه على الأوقاف بدولة الكويت وضوابطه","https://journals.ekb.eg/article_355671.html"]],
+12:[["a","الذكاء الاصطناعي وإدارة البيانات في الأوقاف","صحيفة الوطن: التحول الرقمي في إدارة الأصول الوقفية","https://www.alwatan.com.sa/article/1157970"]],
+13:[["v","ما هو معدل العائد؟","شرح مبسّط لقياس أداء الاستثمارات",Y+"VT2ofzsGP3g"],["v","ما هي نسبة شارب وكيف تُحسب على إكسل","العائد المعدّل بالمخاطر بمثال تطبيقي",Y+"7uOS8bYEGnk"]],
+15:[["a","عناصر بيان سياسة الاستثمار للمستثمرين المؤسسيين","معهد CFA (بالإنجليزية): الأهداف والقيود والمسؤوليات","https://rpc.cfainstitute.org/-/media/documents/article/position-paper/investment-policy-statement-institutional-investors.pdf"],["a","دليل طلب الموافقة على إنشاء محفظة استثمارية وقفية","الهيئة العامة للأوقاف","https://web.awqaf.gov.sa/sites/default/files/2023-08/%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85_%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85_%D8%B7%D9%84%D8%A8_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9_%D8%B9%D9%84%D9%89_%D8%A5%D9%86%D8%B4%D8%A7%D8%A1_%D9%85%D8%AD%D9%81%D8%B8%D8%A9_%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9_%D9%88%D9%82%D9%81%D9%8A%D8%A9.pdf"]],
+16:[["v","دورة مهارات العرض والإلقاء","بناء عرض متكامل وإلقاؤه بثقة",Y+"QCTv57W0ucA"],["a","نظام الهيئة العامة للأوقاف","نص النظام: للمراجعة الشاملة قبل التحكيم","https://nezams.com/%d9%86%d8%b8%d8%a7%d9%85-%d8%a7%d9%84%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%a3%d9%88%d9%82%d8%a7%d9%81/"]]};
+for(const w in ADD3){RES[w]=(RES[w]||[]).concat(ADD3[w]);if(+w!==16)ADD3[w].forEach(x=>RES[16].push([x[0],x[1],"من موضوع "+w+" · "+x[2],x[3]]))}
 const UM={};for(let w=1;w<=16;w++)(RES[w]||[]).forEach(x=>{if(!UM[x[3]])UM[x[3]]=x});
 const fu=s=>{for(const u in UM)if(u.indexOf(s)>=0)return u;return null};
 const V=id=>"watch?v="+id;
@@ -458,19 +468,22 @@ const DMS={"1-1":["youtu.be/AACLpY25Gqw"],"1-2":[V("H7AC0IW92ic")],"1-3":["Guide
 "10-3":[V("HMWapzimJNY"),V("yaLmn4J1bSc")],
 "11-1":[V("F4EX_NXBUbs")],"11-4":[V("z5RXc45Hui8")],"11-5":["icawqaf.com"],
 "12-1":["unescwa.org"],"12-5":[V("Cp5rXroYhdU")],
-"14-1":["innovationhub.social"],"14-2":["socialvalueint.org"],"14-5":["zmzm.sa"],"16-5":["PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_","@talawqaf"]};
+"14-1":["innovationhub.social"],"14-2":["socialvalueint.org"],"14-5":["zmzm.sa"],"16-5":["PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_","@talawqaf"],
+"2-5":["qadha.org.sa"],"9-4":["iico.org"],"10-4":["article_355671"],"12-3":["alwatan.com.sa/article/1157970"],"13-1":[V("VT2ofzsGP3g")],"13-3":[V("7uOS8bYEGnk")],"15-2":["rpc.cfainstitute.org"],"15-3":["2023-08/%D8%AF%D9%84%D9%8A%D9%84_"],"16-1":[V("QCTv57W0ucA")],"16-3":["nezams.com"]};
 const DM={};for(const k in DMS)DM[k]=DMS[k].map(fu).filter(Boolean);
 {const T={"UCFe0ItmV7PXWLrAK63oZ7Jg":"المطلوب: حلقتان من سلسلة دقائق وقفية عن دور الهيئة وخدماتها","financial-markets-global":"المطلوب: محاضرة واحدة على الأقل عن العائد والمخاطر","PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_":"المطلوب: لقاء واحد تختاره من القائمة لم تشاهده بعد","@talawqaf":"المطلوب: لقاء واحد تختاره من قناة الجمعية"};for(const s in T){const u=fu(s);if(u)UM[u][2]=T[s]}}
 const mk=u=>{let h=5381;for(let i=0;i<u.length;i++)h=((h*33)^u.charCodeAt(i))>>>0;return "u"+h.toString(36)};
 function matDone(u){S.mat=S.mat||{};S.vid=S.vid||{};const a=AQ[u];if(a)return !!S.mat["a-"+a.k];const r=S.vid[mk(u)];return !!(r&&r.done)}
+function setMatDone(u,v){S.mat=S.mat||{};S.vid=S.vid||{};const a=AQ[u];if(a){if(v)S.mat["a-"+a.k]=today();else delete S.mat["a-"+a.k]}else{const k=mk(u);if(v)S.vid[k]=Object.assign(S.vid[k]||{},{done:today(),t:UM[u]?UM[u][1]:"",u:u});else if(S.vid[k])delete S.vid[k].done}save();try{renderTop();renderWeeks();if(openWk)renderWeekView(openWk);if(cur)renderDay(cur.w,cur.d)}catch(e){}window.dispatchEvent(new Event("waqf-mat"))}
+window.waqfMat={find:h=>{for(const u in UM){try{if(new URL(u,location.href).href===h)return u}catch(e){}}return null},req:u=>Object.values(DM).some(a=>a.includes(u)),done:u=>matDone(u),set:(u,v)=>setMatDone(u,v),vid:u=>UM[u]&&UM[u][0]==="v"};
 function dayMatsDone(w,d){return (DM[w+"-"+d]||[]).every(matDone)}
 function renderDay(w,d){
  const us=DM[w+"-"+d]||[];let h='<h3>متطلب هذا الدرس: لقاء أو مقال</h3>';
  if(!us.length)h+='<p class="empty">لا توجد مادة مطلوبة مع هذا الدرس، يكفي الدرس واختباره.</p>';
- else h+='<ul class="dm">'+us.map((u,i)=>{const x=UM[u],ok=matDone(u),aq=AQ[u],vid=x[0]==="v";const lab=aq?"اختبرني في المقال":(vid?"اختبار ما بعد المشاهدة":"اختبار ما بعد القراءة");return '<li class="'+(ok?"ok":"")+'"><div class="rw"><span class="st2">'+(ok?"✓ أنجزت":"مطلوب")+'</span><span class="tg">'+(vid?"لقاء مرئي":"مقال أو وثيقة")+'</span></div><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x[1])+'</a><small class="eyb">'+esc(x[2])+'</small><button type="button" class="mq" data-i="'+i+'">'+lab+'</button><div class="rt">قيّم المادة '+stars("M"+mk(u),x[1])+'</div></li>'}).join("")+'</ul>';
+ else h+='<ul class="dm">'+us.map((u,i)=>{const x=UM[u],ok=matDone(u),aq=AQ[u],vid=x[0]==="v";const lab=aq?"اختبرني في المقال":(vid?"اختبار ما بعد المشاهدة":"اختبار ما بعد القراءة");return '<li class="'+(ok?"ok":"")+'"><div class="rw"><span class="st2">'+(ok?"✓ أنجزت":"مطلوب")+'</span><span class="tg">'+(vid?"لقاء مرئي":"مقال أو وثيقة")+'</span></div><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x[1])+'</a><small class="eyb">'+esc(x[2])+'</small><div class="mrow"><button type="button" class="mdone'+(ok?" on":"")+'" data-d="'+i+'" aria-pressed="'+ok+'">'+(ok?"✓ تمت "+(vid?"المشاهدة":"القراءة"):"أتممت "+(vid?"المشاهدة":"القراءة"))+'</button><button type="button" class="mq" data-i="'+i+'">'+lab+'</button></div><div class="rt">قيّم المادة '+stars("M"+mk(u),x[1])+'</div></li>'}).join("")+'</ul>';
  h+='<button type="button" class="lnk" id="allW">عرض كل مواد هذا الموضوع</button>';
  $("res").innerHTML=h;
- $("res").onclick=e=>{if(e.target.id==="allW"){renderRes2(w);return}const b=e.target.closest("button.mq");if(!b)return;const u=us[+b.dataset.i];if(!u)return;if(AQ[u])articleQuiz(AQ[u].k);else matCheck(u)};
+ $("res").onclick=e=>{if(e.target.id==="allW"){renderRes2(w);return}const md=e.target.closest("button.mdone");if(md){const u=us[+md.dataset.d];if(u)setMatDone(u,!matDone(u));return}const b=e.target.closest("button.mq");if(!b)return;const u=us[+b.dataset.i];if(!u)return;if(AQ[u])articleQuiz(AQ[u].k);else matCheck(u)};
 }
 function matCheck(u){
  const x=UM[u];if(!x)return;const vk=mk(u),vid=x[0]==="v";S.vid=S.vid||{};let w=0;for(const k in DM)if(DM[k].includes(u)){w=+k.split("-")[0];break}if(!w){w=1;for(let i=1;i<=15;i++)if((RES[i]||[]).some(y=>y[3]===u)){w=i;break}}
@@ -740,7 +753,7 @@ loadLocal();renderAll();
  <div class="yp-box">
   <div class="yp-hd"><b id="ypT">لقاء مرئي</b><button type="button" id="ypX" aria-label="إغلاق المشغل">إغلاق ✕</button></div>
   <div class="yp-fr" id="ypF"></div>
-  <div class="yp-ft"><span id="ypN">يُعرض المقطع داخل المنصة. أغلق المشغل لتعود إلى حيث كنت.</span><a id="ypO" target="_blank" rel="noopener">افتح في يوتيوب</a></div>
+  <div class="yp-ft"><span id="ypN">يُعرض المقطع داخل المنصة. أغلق المشغل لتعود إلى حيث كنت.</span><button type="button" id="ypD" class="mdone" hidden></button><a id="ypO" target="_blank" rel="noopener">افتح في يوتيوب</a></div>
  </div>
 </div>
 <script>
@@ -762,8 +775,12 @@ loadLocal();renderAll();
   m=u.pathname.match(/^\/channel\/UC([\w-]+)/);if(m)return base+"videoseries?list=UU"+m[1]+"&"+q;
   return null;
  }
+ let curU=null;const dB=document.getElementById("ypD");
+ function upD(){const M=window.waqfMat;if(!M||!curU){dB.hidden=true;return}const ok=M.done(curU);dB.hidden=false;dB.classList.toggle("on",ok);dB.setAttribute("aria-pressed",String(ok));dB.textContent=ok?"✓ تمت المشاهدة":"أتممت المشاهدة"}
+ dB.addEventListener("click",()=>{const M=window.waqfMat;if(M&&curU){M.set(curU,!M.done(curU));upD()}});
  function openP(href,title){
   const src=embed(href);if(!src)return false;
+  curU=window.waqfMat?window.waqfMat.find(href):null;upD();
   last=document.activeElement;
   tt.textContent=title||"لقاء مرئي";op.href=href;
   fr.innerHTML='<iframe src="'+src.replace(/"/g,"&quot;")+'" title="مشغل الفيديو" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
