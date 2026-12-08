@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fg b{display:block;font:800 clamp(26px,3.4vw,38px)/1.1 "Noto Kufi Arabic",sans-serif;color:#fff}
 .fg span{font-size:13.5px;color:#b9d0c6}
-.lat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;direction:rtl}
+.lat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;direction:rtl}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .pair .cell{aspect-ratio:.8}
 .col{display:grid;gap:5px}
@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <div class="wrap">
   <div>
    <h1>منصة الاستثمار الوقفي</h1>
-   <p>درسان مسموعان واختباران قصيران كل يوم، في خطة مكثفة مدتها شهران، مبنية على دبلوم جامعة الخليج العربي وزمالة جامعة الباحة.</p>
+   <p>درسان مسموعان واختباران قصيران كل يوم، في خطة مكثفة مدتها سبعة أسابيع، مبنية على دبلوم جامعة الخليج العربي وزمالة جامعة الباحة.</p>
    <div class="figs">
     <div class="fg"><b id="fPct">0%</b><span>من الأيام مكتملة</span></div>
     <div class="fg"><b id="fStreak">0</b><span>أيام متتالية</span></div>
@@ -87,7 +87,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
    </div>
   </div>
   <div>
-   <div class="lat" id="lat" aria-label="شبكة التقدم: 8 أسابيع في خمسة أيام دراسية، ولكل يوم درسان"></div>
+   <div class="lat" id="lat" aria-label="شبكة التقدم: 7 أسابيع في خمسة أيام دراسية، ولكل يوم درسان"></div>
    <div class="phase"><span>كل يوم مربعان لدرسيه:</span><span><i style="background:var(--gold)"></i>درس مكتمل</span><span><i style="background:linear-gradient(135deg,var(--gold) 50%,rgba(255,255,255,.2) 50%)"></i>الدرس منجز ومادته معلّقة</span><span><i style="background:#f1cf6b"></i>منجز بدرجة 80% فأكثر</span><span><i style="background:rgba(255,255,255,.2)"></i>متاح</span><span><i style="background:rgba(255,255,255,.09)"></i>يُضاف لاحقاً</span></div>
    <div class="sync" id="sync">جارٍ تحميل تقدمك…</div>
   </div>
@@ -220,8 +220,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 <section class="plan band" style="padding-top:0">
  <div class="wrap">
-  <h2>الخطة المكثفة: ثمانية أسابيع</h2>
-  <p class="lead">درسان كل يوم من الأحد إلى الخميس، أي عشرة دروس في الأسبوع تغطي موضوعين، ولكل موضوع مخرج عملي يدخل في مشروعك الختامي. المحتوى كله متاح: 80 درساً مسموعاً و160 سؤالاً، وتنتهي الخطة نهاية يناير 2027. اضغط على أي أسبوع لترى دروسه العشرة ومتطلب كل يوم، وتقيّمها.</p>
+  <h2>الخطة المكثفة: سبعة أسابيع</h2>
+  <p class="lead">درسان كل يوم من الأحد إلى الخميس، ولكل أسبوع محور واحد يضم موضوعين مترابطين، ولكل موضوع مخرج عملي. المحتوى كله متاح: 70 درساً مسموعاً و140 سؤالاً، وتنتهي الخطة في الأسبوع الثالث من يناير 2027. اضغط على أي أسبوع لترى دروسه العشرة ومتطلب كل يوم، وتقيّمها.</p>
   <div class="weeks" id="weeks"></div>
   <div class="wkv" id="wkv" hidden></div>
   <div class="two">
@@ -322,7 +322,7 @@ const C={
 {t:"حقوق الناظر والتفويض",x:"يكتسب الناظر صفة تمثيل الوقف أمام جميع الجهات، وتحريك الدعاوى وتقديم الطلبات، والدفاع عن حقوق الوقف ومصالحه، والاطلاع على مستنداته.\nوله تفويض بعض أعمال النظارة إلى غيره بما لا يخالف شرط الواقف. لكن التفويض لا يُسقط المسؤولية: فالناظر والمفوض بالإدارة مسؤولان بالتضامن عن تطبيق أحكام اللائحة.\nهذه النقطة جوهرية في إدارة الاستثمار. حين يفوّض الناظر مدير أصول أو شركة استثمار، يبقى مسؤولاً عن متابعتها. لذلك يحتاج إلى عقد واضح وتقارير دورية ومعايير لتقييم الأداء.",q:[
 {q:"إذا فوّض الناظر إدارة الاستثمار لجهة أخرى، فمن المسؤول عن تطبيق أحكام اللائحة؟",o:["المفوَّض وحده","الناظر وحده","الناظر والمفوَّض بالتضامن","الهيئة العامة للأوقاف"],a:2,e:"نصت اللائحة على أن الناظر والمفوض بالإدارة مسؤولان بالتضامن."},
 {q:"ما حد التفويض الذي يملكه الناظر؟",o:["يفوّض كل شيء بلا قيد","يفوّض بعض أعمال النظارة بما لا يخالف شرط الواقف","لا يجوز له التفويض مطلقاً","يفوّض بموافقة المستفيدين فقط"],a:1,e:"التفويض جائز في بعض الأعمال وبشرط ألا يخالف شرط الواقف."}]},
-{t:"المخالفات والعقوبات ومبادئ الحوكمة",x:"أصدرت الهيئة جدول المخالفات والعقوبات المرتبط باللائحة، وراعت فيه مبدأ التدرج والتناسب. وتشمل العقوبات: الإنذار، وغرامة لا تزيد على 500 ألف ريال، وإيقاف عمل الناظر مدة محددة، وعزل الناظر أو من تُعهد إليه الإدارة.\nوطرحت الهيئة مشروع مبادئ حوكمة الأوقاف للاستطلاع، ومن مبادئه: ألا يُجمع بين منصب رئيس المجلس وأي منصب تنفيذي في الوقف، وألا ينفرد شخص بالسلطة المطلقة في اتخاذ القرارات.\nالفكرة الأساسية: فصل من يقرر عمّن ينفذ عمّن يراقب. وستبني عليها ميثاق لجنة الاستثمار في الأسبوع الثامن.",q:[
+{t:"المخالفات والعقوبات ومبادئ الحوكمة",x:"أصدرت الهيئة جدول المخالفات والعقوبات المرتبط باللائحة، وراعت فيه مبدأ التدرج والتناسب. وتشمل العقوبات: الإنذار، وغرامة لا تزيد على 500 ألف ريال، وإيقاف عمل الناظر مدة محددة، وعزل الناظر أو من تُعهد إليه الإدارة.\nوطرحت الهيئة مشروع مبادئ حوكمة الأوقاف للاستطلاع، ومن مبادئه: ألا يُجمع بين منصب رئيس المجلس وأي منصب تنفيذي في الوقف، وألا ينفرد شخص بالسلطة المطلقة في اتخاذ القرارات.\nالفكرة الأساسية: فصل من يقرر عمّن ينفذ عمّن يراقب. وستبني عليها ميثاق لجنة الاستثمار في دروس الحوكمة هذا الأسبوع.",q:[
 {q:"ما أعلى غرامة منصوص عليها في جدول مخالفات النظارة؟",o:["50 ألف ريال","100 ألف ريال","500 ألف ريال","مليون ريال"],a:2,e:"تشمل العقوبات غرامة لا تزيد على 500 ألف ريال."},
 {q:"أي مما يلي يخالف مشروع مبادئ حوكمة الأوقاف؟",o:["تشكيل لجنة للمراجعة","أن يكون رئيس المجلس هو المدير التنفيذي للوقف","تقييم أداء المجلس سنوياً","وجود أعضاء مستقلين"],a:1,e:"من المبادئ ألا يُجمع بين منصب رئيس المجلس وأي منصب تنفيذي في الوقف."}]}],
 4:[
@@ -338,7 +338,7 @@ const C={
 {t:"التضخم والعائد الحقيقي",x:"العائد الحقيقي يساوي تقريباً العائد الاسمي مطروحاً منه معدل التضخم.\nمثال: محفظة عائدها 5% في سنة بلغ فيها التضخم 2%. عائدها الحقيقي نحو 3%.\nهذا هو الرقم الذي يهم الوقف المؤبد. فإذا صرف الوقف كل سنة أكثر من عائده الحقيقي، تتناقص قيمته الحقيقية عاماً بعد عام، حتى لو بقي رقمه الاسمي ثابتاً.\nلذلك تبدأ سياسات الاستثمار في الأوقاف بسؤال: ما العائد الحقيقي الذي نحتاجه لنصرف النسبة المطلوبة ونحفظ القيمة الحقيقية للأصل؟",q:[
 {q:"عائد محفظة 5% والتضخم 2%. كم العائد الحقيقي تقريباً؟",o:["7%","5%","3%","2%"],a:2,e:"العائد الحقيقي ≈ 5% − 2% = 3%."},
 {q:"ماذا يحدث إذا صرف الوقف سنوياً أكثر من عائده الحقيقي على المدى الطويل؟",o:["تنمو قيمته الحقيقية","تتناقص قيمته الحقيقية","لا يتغير شيء","يرتفع ريعه تلقائياً"],a:1,e:"الصرف فوق العائد الحقيقي يقتطع من القوة الشرائية للأصل."}]},
-{t:"الأفق والسيولة ومعدل الصرف",x:"ثلاثة قيود تشكّل أي سياسة استثمار وقفية:\nالأفق: الوقف المؤبد أفقه بلا نهاية، فيستطيع الاستثمار في أصول طويلة الأجل.\nالسيولة: يحتاج الوقف نقداً متاحاً في مواعيد التوزيع والصيانة. لذلك تُحفظ له شريحة سائلة تكفي التزامات فترة محددة.\nمعدل الصرف: النسبة التي توزَّع سنوياً. وتلجأ أوقاف جامعية كثيرة إلى صرف نسبة من متوسط قيمة المحفظة لعدة سنوات، لا من قيمة سنة واحدة. فتستقر التوزيعات ولا تتبع تقلبات السوق.\nهذه القيود الثلاثة هي مدخلك إلى الأسبوع السادس، حين تكتب سياسة الاستثمار.",q:[
+{t:"الأفق والسيولة ومعدل الصرف",x:"ثلاثة قيود تشكّل أي سياسة استثمار وقفية:\nالأفق: الوقف المؤبد أفقه بلا نهاية، فيستطيع الاستثمار في أصول طويلة الأجل.\nالسيولة: يحتاج الوقف نقداً متاحاً في مواعيد التوزيع والصيانة. لذلك تُحفظ له شريحة سائلة تكفي التزامات فترة محددة.\nمعدل الصرف: النسبة التي توزَّع سنوياً. وتلجأ أوقاف جامعية كثيرة إلى صرف نسبة من متوسط قيمة المحفظة لعدة سنوات، لا من قيمة سنة واحدة. فتستقر التوزيعات ولا تتبع تقلبات السوق.\nهذه القيود الثلاثة هي مدخلك إلى الأسبوع القادم، حين تكتب سياسة الاستثمار.",q:[
 {q:"لماذا تصرف بعض الأوقاف نسبة من متوسط قيمة المحفظة لعدة سنوات؟",o:["لتقليل الزكاة","لتثبيت التوزيعات وفصلها عن تقلبات السوق السنوية","لأن النظام يفرض ذلك","لزيادة رسوم الإدارة"],a:1,e:"المتوسط المتحرك ينعّم أثر السنوات الجيدة والسيئة على التوزيعات."},
 {q:"ما الغرض من الشريحة السائلة في محفظة الوقف؟",o:["تحقيق أعلى عائد ممكن","الوفاء بالتوزيعات والصيانة في مواعيدها دون بيع أصول اضطرارياً","تجنب الزكاة","المضاربة قصيرة الأجل"],a:1,e:"السيولة الكافية تحمي الوقف من البيع الاضطراري في أوقات هبوط الأسعار."}]}]};
 
@@ -361,7 +361,7 @@ const RES={
 14:[["a","دليل العائد الاجتماعي على الاستثمار SROI","النسخة العربية، Social Value International","https://www.socialvalueint.org/guide-to-sroi"],["a","منهجية SROI وعلاقتها بنظام المتابعة والتقييم","مبادرة الابتكار الاجتماعي","https://innovationhub.social/articles/mnhjyt-aleayd-alajtmaey-ela-alastthmar-sroi-welaqtha-bnzam-almtabet-waltqyym"],["a","تقرير قياس وإدارة الأثر المجتمعي","جمعية زمزم، مثال سعودي","https://zmzm.sa/sites/default/files/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%20Social%20Impact%20Report%202021.pdf"]]};
 function renderRes(w){const r=RES[w]||[];$("res").innerHTML='<h3>لقاءات ومقالات الأسبوع '+w+'</h3>'+(r.length?'<ul>'+r.map(x=>'<li><a href="'+esc(x[3])+'" target="_blank" rel="noopener"><span class="tg">'+(x[0]==="v"?"لقاء مرئي":"مقال أو وثيقة")+'</span><span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></a></li>').join("")+'</ul>':'<p class="empty">لا توجد مواد إضافية لهذا الأسبوع، والدرس يكفي.</p>')}
 const ADD={
-1:[["v","المقطع الذي أرسلته من مركز واقف","مركز واقف خبراء الوصايا والأوقاف","https://youtu.be/AACLpY25Gqw"],["v","منصة اللقاءات الوقفية (أكثر من 50 لقاءً)","قائمة تشغيل مركز واقف","https://www.youtube.com/playlist?list=PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_"],["v","قناة جمعية تمكين الأوقاف","لقاءات وبرامج الجمعية","https://www.youtube.com/@talawqaf"]],
+1:[["v","منصة اللقاءات الوقفية (أكثر من 50 لقاءً)","قائمة تشغيل مركز واقف","https://www.youtube.com/playlist?list=PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_"],["v","قناة جمعية تمكين الأوقاف","لقاءات وبرامج الجمعية","https://www.youtube.com/@talawqaf"]],
 2:[["v","الدروس الفقهية في الوقف والوصية (1)","مركز واقف","https://www.youtube.com/watch?v=H7AC0IW92ic"],["v","استثمار الوقف","مركز واقف، من المبادرات التوعوية","https://www.youtube.com/watch?v=xSERPU5vyZg"]],
 3:[["v","اللقاء 53: إضاءات مالية في لائحة تنظيم أعمال النظارة","د. علي الفوزان، مركز واقف","https://www.youtube.com/watch?v=nzEaT5Ni3Ks"],["v","اللقاء 9: نحو مجلس نظارة فاعل","م. موسى بن محمد الموسى، مركز واقف","https://www.youtube.com/watch?v=5VVLQZm3PrA"],["v","اللقاء 52: ضمان النظارة المؤسسية على الوقف","د. محمد بن سعد الحنين، مركز واقف","https://www.youtube.com/watch?v=OpUby_WC63Q"]],
 6:[["v","مداخلة: استثمار أوقاف الجمعيات الأهلية","مركز واقف","https://www.youtube.com/watch?v=W5P02wMMqGA"]],
@@ -440,12 +440,11 @@ for(const w in ADD2){RES[w]=(RES[w]||[]).concat(ADD2[w]);ADD2[w].forEach(x=>RES[
 const ADD3={
 2:[["a","فقه الأوقاف الاستثمارية","مجلة قضاء، العدد 33: ضوابط الاستثمار في الأوقاف الاستثمارية","https://qadha.org.sa/files/shares/مجلة قضاء العدد 33 - فقه الأوقاف الاستثمارية.pdf"]],
 9:[["a","الضوابط الشرعية للاستثمار","الهيئة الخيرية الإسلامية العالمية: حفظ الأموال وتنميتها ضمن الضوابط الشرعية","https://www.iico.org/images/companies/1/كتب%20واصدارات/-الضوابط الشرعية-.pdf"]],
-10:[["a","عقد البناء والتشغيل والإعادة (BOT) في مجال الأوقاف","بحث محكّم: تطبيقه على الأوقاف بدولة الكويت وضوابطه","https://journals.ekb.eg/article_355671.html"]],
+10:[["v","معدل الرسملة في العقار التجاري في خمس دقائق","Cap Rate وصافي الدخل التشغيلي (بالإنجليزية)",Y+"CUjnjXzhdUQ"]],
+11:[["a","عقد البناء والتشغيل والإعادة (BOT) في مجال الأوقاف","بحث محكّم: تطوير الوقف بالشراكة دون رهن أصله، بالتطبيق على الكويت","https://journals.ekb.eg/article_355671.html"]],
 12:[["a","الذكاء الاصطناعي وإدارة البيانات في الأوقاف","صحيفة الوطن: التحول الرقمي في إدارة الأصول الوقفية","https://www.alwatan.com.sa/article/1157970"]],
-13:[["v","ما هو معدل العائد؟","شرح مبسّط لقياس أداء الاستثمارات",Y+"VT2ofzsGP3g"],["v","ما هي نسبة شارب وكيف تُحسب على إكسل","العائد المعدّل بالمخاطر بمثال تطبيقي",Y+"7uOS8bYEGnk"]],
-15:[["a","عناصر بيان سياسة الاستثمار للمستثمرين المؤسسيين","معهد CFA (بالإنجليزية): الأهداف والقيود والمسؤوليات","https://rpc.cfainstitute.org/-/media/documents/article/position-paper/investment-policy-statement-institutional-investors.pdf"],["a","دليل طلب الموافقة على إنشاء محفظة استثمارية وقفية","الهيئة العامة للأوقاف","https://web.awqaf.gov.sa/sites/default/files/2023-08/%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85_%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85_%D8%B7%D9%84%D8%A8_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9_%D8%B9%D9%84%D9%89_%D8%A5%D9%86%D8%B4%D8%A7%D8%A1_%D9%85%D8%AD%D9%81%D8%B8%D8%A9_%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9_%D9%88%D9%82%D9%81%D9%8A%D8%A9.pdf"]],
-16:[["v","دورة مهارات العرض والإلقاء","بناء عرض متكامل وإلقاؤه بثقة",Y+"QCTv57W0ucA"],["a","نظام الهيئة العامة للأوقاف","نص النظام: للمراجعة الشاملة قبل التحكيم","https://nezams.com/%d9%86%d8%b8%d8%a7%d9%85-%d8%a7%d9%84%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%a3%d9%88%d9%82%d8%a7%d9%81/"]]};
-for(const w in ADD3){RES[w]=(RES[w]||[]).concat(ADD3[w]);if(+w!==16)ADD3[w].forEach(x=>RES[16].push([x[0],x[1],"من موضوع "+w+" · "+x[2],x[3]]))}
+13:[["v","ما هي نسبة شارب وكيف تُحسب على إكسل","العائد المعدّل بالمخاطر بمثال تطبيقي",Y+"7uOS8bYEGnk"],["v","ما هو معدل العائد؟","شرح مبسّط لقياس أداء الاستثمارات",Y+"VT2ofzsGP3g"]]};
+for(const w in ADD3){RES[w]=(RES[w]||[]).concat(ADD3[w]);ADD3[w].forEach(x=>RES[16].push([x[0],x[1],"من موضوع "+w+" · "+x[2],x[3]]))}
 const UM={};for(let w=1;w<=16;w++)(RES[w]||[]).forEach(x=>{if(!UM[x[3]])UM[x[3]]=x});
 const fu=s=>{for(const u in UM)if(u.indexOf(s)>=0)return u;return null};
 const V=id=>"watch?v="+id;
@@ -459,7 +458,7 @@ const DMS_OLD={"1-1":[V("e5MJWr8ZI1c")],"1-2":["youtu.be/AACLpY25Gqw"],"1-3":["a
 "9-5":["accounting-standard-for-endowment"],"10-3":[V("HMWapzimJNY"),V("yaLmn4J1bSc")],
 "11-1":[V("F4EX_NXBUbs")],"11-4":[V("z5RXc45Hui8")],"11-5":["icawqaf.com"],"12-5":[V("Cp5rXroYhdU")],
 "14-1":["innovationhub.social"],"14-2":["socialvalueint.org"],"14-5":["zmzm.sa"]};
-const DMS={"1-1":["youtu.be/AACLpY25Gqw"],"1-2":[V("H7AC0IW92ic")],"1-3":["GuidetoDraftingaWaqfDocument"],"1-4":["almieyar-alshareiu"],"1-5":[V("e5MJWr8ZI1c")],
+const DMS_8W={"1-1":["youtu.be/AACLpY25Gqw"],"1-2":[V("H7AC0IW92ic")],"1-3":["GuidetoDraftingaWaqfDocument"],"1-4":["almieyar-alshareiu"],"1-5":[V("e5MJWr8ZI1c")],
 "2-1":[V("xSERPU5vyZg")],"2-2":["waqfuna.com"],"2-3":["alukah.net/culture/12313"],
 "3-1":["alwatan.com.sa/article/1181343","UCFe0ItmV7PXWLrAK63oZ7Jg"],"3-2":["2023-10/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9",V("nzEaT5Ni3Ks")],"3-3":[V("OpUby_WC63Q")],"3-4":["2026-08/"],"3-5":["istitlaa.ncc.gov.sa",V("PtuHVSPmcpM")],
 "4-1":["coursera.org/learn/financial-markets-global"],"4-3":[V("8ZaOaoYEY_Y")],"4-5":[V("6vWCJNI4GHY")],"5-2":[V("GhzSFRUKOqQ")],"5-3":[V("rl1iDRCVMKw")],
@@ -470,8 +469,21 @@ const DMS={"1-1":["youtu.be/AACLpY25Gqw"],"1-2":[V("H7AC0IW92ic")],"1-3":["Guide
 "10-3":[V("HMWapzimJNY"),V("yaLmn4J1bSc")],
 "11-1":[V("F4EX_NXBUbs")],"11-4":[V("z5RXc45Hui8")],"11-5":["icawqaf.com"],
 "12-1":["unescwa.org"],"12-5":[V("Cp5rXroYhdU")],
-"14-1":["innovationhub.social"],"14-2":["socialvalueint.org"],"14-5":["zmzm.sa"],"16-5":["PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_","@talawqaf"],
-"2-5":["qadha.org.sa"],"9-4":["iico.org"],"10-4":["article_355671"],"12-3":["alwatan.com.sa/article/1157970"],"13-1":[V("VT2ofzsGP3g")],"13-3":[V("7uOS8bYEGnk")],"15-2":["rpc.cfainstitute.org"],"15-3":["2023-08/%D8%AF%D9%84%D9%8A%D9%84_"],"16-1":[V("QCTv57W0ucA")],"16-3":["nezams.com"]};
+"14-1":["innovationhub.social"],"14-2":["socialvalueint.org"],"14-5":["zmzm.sa"],"16-5":["PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_","@talawqaf"]};
+const DMS={"1-1":["PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_"],"1-2":[V("H7AC0IW92ic")],"1-3":["GuidetoDraftingaWaqfDocument"],"1-4":["almieyar-alshareiu"],"1-5":[V("e5MJWr8ZI1c")],
+"2-1":[V("xSERPU5vyZg")],"2-2":["waqfuna.com"],"2-3":["alukah.net/culture/12313"],"2-4":["UCFe0ItmV7PXWLrAK63oZ7Jg"],
+"3-1":["alwatan.com.sa/article/1181343"],"3-2":["2023-10/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9"],"3-3":[V("OpUby_WC63Q")],"3-4":["2026-08/"],"3-5":["istitlaa.ncc.gov.sa"],
+"8-1":["estithmar.org/osos"],"8-2":[V("5VVLQZm3PrA")],"8-3":["okaz.com.sa/local/na/2275549"],"8-4":["okaz.com.sa/news/local/2191412"],"8-5":[V("OiN-YkVJbJg")],
+"4-1":["coursera.org/learn/financial-markets-global"],"4-3":[V("8ZaOaoYEY_Y")],"4-5":[V("6vWCJNI4GHY")],
+"5-2":[V("GhzSFRUKOqQ")],"5-3":["cma.gov.sa"],"5-5":[V("W5P02wMMqGA")],
+"6-1":[V("A8qort6B9as")],"6-2":["2026-04/"],"6-3":[V("bKdSm_ekIAs")],"6-5":[V("FgyKcKUVqvk")],
+"7-1":[V("KV-7opSgj7k")],"7-2":[V("AOvRHEPXqxM"),V("puZIjyBuKDo")],"7-3":[V("qJNpq0WZo0s"),"2023-07/"],"7-4":[V("xbrpm3HjsCQ")],"7-5":[V("MJQR-DfY5xc"),V("rl1iDRCVMKw")],
+"11-1":[V("F4EX_NXBUbs")],"11-4":[V("z5RXc45Hui8")],"11-5":["icawqaf.com"],
+"10-3":[V("HMWapzimJNY"),V("yaLmn4J1bSc")],
+"9-1":["2022-10/%D9%86%D8%B8%D8%A7%D9%85"],"9-2":["dawa.center"],"9-3":[V("nzEaT5Ni3Ks")],"9-4":[V("koCwfsXr_l8")],"9-5":["accounting-standard-for-endowment"],
+"12-1":["unescwa.org",V("PtuHVSPmcpM")],"12-5":[V("Cp5rXroYhdU"),"@talawqaf"],
+"14-1":["innovationhub.social"],"14-2":["socialvalueint.org"],"14-5":["zmzm.sa"],
+"13-3":[V("7uOS8bYEGnk")],"13-4":[V("VT2ofzsGP3g")],"11-3":["article_355671"],"10-2":[V("CUjnjXzhdUQ")],"12-4":["alwatan.com.sa/article/1157970"]};
 const DM={};for(const k in DMS)DM[k]=DMS[k].map(fu).filter(Boolean);
 {const T={"UCFe0ItmV7PXWLrAK63oZ7Jg":"المطلوب: حلقتان من سلسلة دقائق وقفية عن دور الهيئة وخدماتها","financial-markets-global":"المطلوب: محاضرة واحدة على الأقل عن العائد والمخاطر","PLAFw2YsOcovPj9RqF82AlVJ1peQTyE2c_":"المطلوب: لقاء واحد تختاره من القائمة لم تشاهده بعد","@talawqaf":"المطلوب: لقاء واحد تختاره من قناة الجمعية"};for(const s in T){const u=fu(s);if(u)UM[u][2]=T[s]}}
 const mk=u=>{let h=5381;for(let i=0;i<u.length;i++)h=((h*33)^u.charCodeAt(i))>>>0;return "u"+h.toString(36)};
@@ -518,7 +530,7 @@ let S={start:"2026-12-07",done:{},qs:{},log:[],mat:{},vid:{},updated:""};let smp
 let db=null,tts=null,cur=null,quiz=null,saving=false,pend=false;
 
 function content(w){return C[w]||null}
-function allLessons(){const a=[];for(let w=1;w<=16;w++){const c=content(w);if(c)c.forEach((l,i)=>a.push({w,d:i+1,l}))}return a}
+function allLessons(){const a=[];for(const w of ORDER){const c=content(w);if(c)c.forEach((l,i)=>a.push({w,d:i+1,l}))}return a}
 function qid(w,d,i){return key(w,d)+"q"+i}
 function nextLesson(){const a=allLessons();return a.find(x=>!(S.done[key(x.w,x.d)]&&dayMatsDone(x.w,x.d)))||a[a.length-1]}
 
@@ -616,23 +628,24 @@ function finish(){
 
 function renderAll(){renderTop();renderWeeks();const nx=nextLesson();if(nx)showLesson(nx.w,nx.d);renderTopRated();renderNb();if(openWk)renderWeekView(openWk)}
 let openWk=0,nbCache=[];
-const SW=8;
-function lessonIdx(w,d){return (w-1)*5+(d-1)}
+const SW=7;const ORDER=[1,2,3,8,4,5,6,13,7,11,10,9,12,14],NL=ORDER.length*5;const POS={};ORDER.forEach((t,i)=>POS[t]=i);
+const atIdx=i=>({w:ORDER[Math.floor(i/5)],d:i%5+1});
+function lessonIdx(w,d){return POS[w]*5+(d-1)}
 function renderNav(){
  if(!cur)return;const z=sd(cur.w,cur.d);let h="";
  for(let s=1;s<=SW;s++){let all=true;for(let d=1;d<=5;d++)pairOf(s,d).forEach(x=>{if(!(S.done[key(x.w,x.d)]&&dayMatsDone(x.w,x.d)))all=false});h+='<button type="button" data-nw="'+s+'" class="'+(s===z.s?"on":"")+(all?" ok":"")+'" aria-label="الأسبوع '+s+(all?"، مكتمل":"")+'"'+(s===z.s?' aria-current="true"':'')+'>'+(all?"✓ ":"")+'أ'+s+'</button>'}
  $("navW").innerHTML=h;h="";
  for(let d=1;d<=5;d++){h+='<div class="dg"><span>'+DAYS[d-1]+'</span><div>'+pairOf(z.s,d).map((x,j)=>{const c=content(x.w),l=c&&c[x.d-1],dn=S.done[key(x.w,x.d)]&&dayMatsDone(x.w,x.d),on=x.w===cur.w&&x.d===cur.d;return '<button type="button" data-nl="'+x.w+'-'+x.d+'" class="'+(dn?"dn":"")+(on?" on":"")+'" title="'+esc(l?l.t:"")+'" aria-label="'+DAYS[d-1]+'، الدرس '+(j+1)+(l?': '+esc(l.t):"")+(dn?"، مكتمل":"")+'"'+(on?' aria-current="true"':'')+'>'+(dn?"✓":(j+1))+'</button>'}).join("")+'</div></div>'}
  $("navD").innerHTML=h;
- const i=lessonIdx(cur.w,cur.d);$("lPos").textContent="الدرس "+(i+1)+" من 80";
- $("bPrev").disabled=i===0;$("bNextL").disabled=i>=79||!content(Math.floor((i+1)/5)+1);
+ const i=lessonIdx(cur.w,cur.d);$("lPos").textContent="الدرس "+(i+1)+" من "+NL;
+ $("bPrev").disabled=i===0;$("bNextL").disabled=i>=NL-1||!content(atIdx(i+1).w);
 }
 function goLesson(w,d){if(!content(w))return;showLesson(w,d);const t=$("lesson").getBoundingClientRect().top;if(t<0||t>innerHeight*.6)window.scrollTo({top:$("lesson").offsetTop-20,behavior:"smooth"})}
 $("lesson").addEventListener("click",e=>{const b=e.target.closest("[data-nw],[data-nl]");if(!b)return;if(b.dataset.nl){const[w,d]=b.dataset.nl.split("-").map(Number);goLesson(w,d);return}const s=+b.dataset.nw,pr=[];for(let d=1;d<=5;d++)pairOf(s,d).forEach(x=>pr.push(x));const f=pr.find(x=>!(S.done[key(x.w,x.d)]&&dayMatsDone(x.w,x.d)))||pr[0];goLesson(f.w,f.d)});
-$("bPrev").addEventListener("click",()=>{if(!cur)return;const i=lessonIdx(cur.w,cur.d)-1;if(i>=0)goLesson(Math.floor(i/5)+1,i%5+1)});
-$("bNextL").addEventListener("click",()=>{if(!cur)return;const i=lessonIdx(cur.w,cur.d)+1;if(i<80)goLesson(Math.floor(i/5)+1,i%5+1)});
-function sd(w,d){const i=(w-1)*5+(d-1),n=Math.floor(i/2);return {s:Math.floor(n/5)+1,d:n%5+1,p:i%2+1}}
-function pairOf(s,d){const n=(s-1)*5+(d-1);return [2*n,2*n+1].map(i=>({w:Math.floor(i/5)+1,d:i%5+1}))}
+$("bPrev").addEventListener("click",()=>{if(!cur)return;const i=lessonIdx(cur.w,cur.d)-1;if(i>=0){const x=atIdx(i);goLesson(x.w,x.d)}});
+$("bNextL").addEventListener("click",()=>{if(!cur)return;const i=lessonIdx(cur.w,cur.d)+1;if(i<NL){const x=atIdx(i);goLesson(x.w,x.d)}});
+function sd(w,d){const i=(POS[w]!==undefined?POS[w]:0)*5+(d-1),n=Math.floor(i/2);return {s:Math.floor(n/5)+1,d:n%5+1,p:i%2+1}}
+function pairOf(s,d){const n=(s-1)*5+(d-1);return [2*n,2*n+1].map(atIdx)}
 function lessonCls(w,d,nx){const k=key(w,d),dn=S.done[k],c=content(w),best=S.log.filter(l=>l.k===k).reduce((m,l)=>Math.max(m,l.s/l.n),0);let cl="cell";if(dn&&!dayMatsDone(w,d))cl+=" pt";else if(dn)cl+=best>=.8?" dn hi":" dn";else if(c)cl+=" av";if(nx&&nx.w===w&&nx.d===d&&!dn)cl+=" now";return cl}
 function renderTop(){
  const nx=nextLesson();let h="",full=0;
@@ -645,7 +658,7 @@ function renderTop(){
 }
 function renderWeeks(){
  const nx=nextLesson(),ns=nx?sd(nx.w,nx.d).s:0;let h="";
- for(let s=1;s<=SW;s++){const a=2*s-1,b=2*s;let n=0,m=0,md=0;[a,b].forEach(w=>{for(let d=1;d<=5;d++){if(S.done[key(w,d)])n++;const ma=DM[w+"-"+d]||[];m+=ma.length;md+=ma.filter(matDone).length}});
+ for(let s=1;s<=SW;s++){const a=ORDER[2*s-2],b=ORDER[2*s-1];let n=0,m=0,md=0;[a,b].forEach(w=>{for(let d=1;d<=5;d++){if(S.done[key(w,d)])n++;const ma=DM[w+"-"+d]||[];m+=ma.length;md+=ma.filter(matDone).length}});
   h+='<div class="w'+(ns===s?" cur":"")+(openWk===s?" sel":"")+'" data-w="'+s+'" tabindex="0" role="button" aria-expanded="'+(openWk===s)+'"><span class="eyb">الأسبوع '+s+' · موضوعان</span><h3>'+esc(WEEKS[a-1][0])+'</h3><h3>'+esc(WEEKS[b-1][0])+'</h3><p>المخرجان: '+esc(WEEKS[a-1][1])+'، و'+esc(WEEKS[b-1][1])+'</p>'+(m?'<p>المواد المطلوبة: '+md+' من '+m+(md===m?' ✓':'')+'</p>':'')+'<div class="st">'+(n===10?"اكتمل الأسبوع":n+" من 10 دروس")+'<div class="bar"><i style="width:'+n*10+'%"></i></div></div></div>'}
  $("weeks").innerHTML=h;
  const openW=e=>{const c=e.target.closest(".w");if(!c)return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();const s=+c.dataset.w;if(openWk===s){closeWk();return}renderWeekView(s);$("wkv").scrollIntoView({behavior:"smooth",block:"start"})};
@@ -655,7 +668,7 @@ function renderWeeks(){
  $("histNote").textContent=L.length?"آخر "+L.length+" اختبارات، النسبة المئوية لكل اختبار.":"لا توجد اختبارات بعد. ابدأ بدرس اليوم.";
 }
 function renderWeekView(s){
- openWk=s;const v=$("wkv"),a=2*s-1,b=2*s;
+ openWk=s;const v=$("wkv"),a=ORDER[2*s-2],b=ORDER[2*s-1];
  let h='<div class="hd"><div><span class="eyb">الأسبوع '+s+'</span><h3>'+esc(WEEKS[a-1][0])+'، ثم '+esc(WEEKS[b-1][0])+'</h3><p class="foot" style="margin:4px 0 0">المخرجان العمليان: '+esc(WEEKS[a-1][1])+'، و'+esc(WEEKS[b-1][1])+'</p></div><button type="button" id="wkClose">إغلاق</button></div><div class="days">';
  for(let d=1;d<=5;d++){const pr=pairOf(s,d),full=pr.every(x=>S.done[key(x.w,x.d)]&&dayMatsDone(x.w,x.d)),any=pr.some(x=>S.done[key(x.w,x.d)]);
   h+='<div class="day'+(full?" ok":"")+'"><div class="rw"><span class="eyb">'+DAYS[d-1]+'</span><span class="pill'+(full?" ok":"")+'">'+(full?"✓ اليوم مكتمل":any?"قيد الإنجاز":"لم يبدأ")+'</span></div>';
@@ -697,7 +710,7 @@ $("bCap").addEventListener("click",()=>{if(!cur)return;const t=$("lCap").value.t
 function nbItems(){const a=[];const N=S.notes||{},Vd=S.vid||{};
  for(const k in N){const n=N[k],m=k.match(/^Lw(\d+)d(\d+)$/);if(n&&n.x)a.push({k,t:n.t||"",x:n.x,s:"درس",w:m?+m[1]:0,d:n.d||""})}
  for(const k in Vd){const n=Vd[k];if(!n||!n.notes)continue;let w=0;if(n.u){for(let i=1;i<=15;i++)if((RES[i]||[]).some(y=>y[3]===n.u)){w=i;break}}else{const m=k.match(/^v(\d+)-/);if(m)w=+m[1]}a.push({k:"V"+k,t:n.t||"",x:n.notes,s:n.u&&UM[n.u]&&UM[n.u][0]!=="v"?"مقال":"لقاء",w,d:n.date||""})}
- return a.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0)}
+ a.forEach(x=>{x.w=x.w&&POS[x.w]!==undefined?Math.floor(POS[x.w]/2)+1:0});return a.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0)}
 function renderNb(){const a=nbItems(),P=S.posted||{};nbCache=a;
  const ws=[...new Set(a.map(x=>x.w).filter(Boolean))].sort((p,q)=>p-q);
  $("nbBar").innerHTML=ws.length?'<label class="eyb" for="nbW">منشور يجمع أسبوعاً:</label><select id="nbW">'+ws.map(w=>'<option value="'+w+'">الأسبوع '+w+'</option>').join("")+'</select><button type="button" id="bNbW">صغ منشور الأسبوع</button>':"";
@@ -732,6 +745,7 @@ loadLocal();renderAll();
   if(snap.exists){const r=snap.data();if(r&&(!S.updated||String(r.updated)>S.updated)){S=Object.assign({start:"2026-12-07",done:{},qs:{},log:[],updated:""},JSON.parse(JSON.stringify(r)));saveLocal()}}
   const ex=await db.collection("lessons").get();
   ex.docs.forEach(d=>{const v=d.data();const w=Number(v&&v.week);if(w>=1&&w<=16&&Array.isArray(v.days)&&v.days.length===5)C[w]=v.days.map(x=>({t:String(x.t||""),x:String(x.x||""),q:(x.q||[]).map(q=>({q:String(q.q||""),o:(q.o||[]).map(String),a:Number(q.a)||0,e:String(q.e||"")}))}))});
+  if(C[7]&&C[7][1])C[7][1].x=C[7][1].x.replace("ستتعمق في تأسيسها وحوكمتها الأسبوع القادم، وفي لقاء ديوانية الأوقاف عن تأسيس الشركات الوقفية.","تتعمق في تأسيسها في لقاء ديوانية الأوقاف المطلوب مع هذا الدرس، وفي حوكمتها بما درسته في أسبوع النظام والحوكمة.");
   $("sync").textContent="تقدمك محفوظ في المنصة ويمكنني الاطلاع عليه";
   renderAll();
  }catch(e){clearTimeout(tm);$("sync").textContent="التقدم محفوظ على هذا الجهاز"}
