@@ -5,15 +5,15 @@
  const URL0=CFG.url.replace(/\/+$/,""),KEY=CFG.key,LK="waqfS",CK="waqfCode";
  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{rawSet.call(localStorage,k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
  const rawSet=Storage.prototype.setItem;
- const AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
- const norm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
- const fmt=c=>{c=norm(c);return c.length===11&&c.startsWith("WQF")?c.slice(0,3)+"-"+c.slice(3,7)+"-"+c.slice(7):c};
- function newCode(){const a=new Uint32Array(8);crypto.getRandomValues(a);let s="";for(const n of a)s+=AL[n%AL.length];return "WQF-"+s.slice(0,4)+"-"+s.slice(4)}
+ /* الرمز يختاره المستخدم: حروف عربية أو إنجليزية وأرقام و - _ ، من 6 إلى 40 خانة، ولا فرق بين الحروف الكبيرة والصغيرة */
+ const norm=c=>String(c||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\s+/g,"").toLowerCase();
+ const valid=c=>/^[\p{L}\p{N}_-]{6,40}$/u.test(c);
  async function rpc(fn,args,keep){
   const r=await fetch(URL0+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
   if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
  const getP=c=>rpc("get_progress",{p_code:norm(c)});
  const putP=(c,d,keep)=>rpc("save_progress",{p_code:norm(c),p_data:d},keep);
+ const newP=(c,d)=>rpc("create_progress",{p_code:norm(c),p_data:d});
  let code=ls.get(CK);
 
  /* ---------- styles ---------- */
@@ -25,7 +25,12 @@
 .gbox h1{font:800 26px/1.3 "Noto Kufi Arabic",sans-serif;margin:10px 0 6px;color:#0d4a3b}
 .gbox p{margin:0 0 18px;color:#5b6b65;font-size:15.5px;line-height:1.8}
 .gbox label{display:block;font-size:14px;color:#5b6b65;margin-bottom:6px}
-.gbox input{width:100%;font:600 20px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-align:center;direction:ltr;padding:14px;border:1.5px solid #dbe4de;border-radius:12px;background:#f6f8f6;color:#14211d;text-transform:uppercase}
+.gbox input{width:100%;font:600 19px/1.2 "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:center;unicode-bidi:plaintext;padding:13px;border:1.5px solid #dbe4de;border-radius:12px;background:#f6f8f6;color:#14211d;margin-bottom:12px}
+.gbox form button{margin-top:4px}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef3f0;border-radius:12px;padding:4px;margin:14px 0 16px}
+.gtabs button{margin:0!important;min-height:42px!important;border:0!important;background:transparent!important;color:#5b6b65!important}
+.gtabs button[aria-selected=true]{background:#fff!important;color:#0d4a3b!important;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.ghint{font-size:13.5px!important;margin:-4px 0 12px!important}
 .gbox input:focus{outline:none;border-color:#c79a2b;box-shadow:0 0 0 3px rgba(199,154,43,.25)}
 .gbox button{font:inherit;font-size:16px;cursor:pointer;min-height:48px;border-radius:12px;width:100%;margin-top:12px;border:1.5px solid #dbe4de;background:#fff;color:#14211d;font-weight:600}
 .gbox button.p{background:#0d4a3b;border-color:#0d4a3b;color:#fff}
@@ -33,9 +38,9 @@
 .gbox .or{display:flex;align-items:center;gap:10px;color:#9aa8a2;font-size:13px;margin:18px 0 6px}.gbox .or::before,.gbox .or::after{content:"";flex:1;height:1px;background:#e3eae6}
 .gbox .msg{min-height:22px;margin-top:10px;font-size:14px;color:#d9573b}
 .gbox .msg.ok{color:#2f8f5b}
-.gcode{font:700 28px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:3px;direction:ltr;text-align:center;background:#f6ecd2;border:1.5px dashed #c79a2b;border-radius:14px;padding:18px 10px;color:#0d4a3b;user-select:all}
+.gcode{font:700 24px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;unicode-bidi:plaintext;word-break:break-all;text-align:center;background:#f6ecd2;border:1.5px dashed #c79a2b;border-radius:14px;padding:18px 10px;color:#0d4a3b;user-select:all}
 .gnote{font-size:14px!important;background:#f6f8f6;border-radius:12px;padding:10px 12px;margin-top:14px!important}
-.ucode{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;direction:ltr;cursor:pointer;white-space:nowrap}
+.ucode{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 13px/1 "IBM Plex Sans Arabic",Tahoma,sans-serif;unicode-bidi:plaintext;cursor:pointer;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .ucode i{width:8px;height:8px;border-radius:50%;background:#7fd3a4;flex:none}.ucode.err i{background:#f0a35a}.ucode.busy i{background:#c79a2b}
 @media(max-width:760px){.ucode{padding:4px 10px;font-size:12px}}
 .umenu{position:fixed;inset:0;z-index:9998;background:rgba(6,14,11,.55);display:grid;place-items:center;padding:16px}
@@ -54,39 +59,37 @@
   document.documentElement.style.overflow="hidden";
   const g=el(`<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gbox">${logo}
    <h1 id="gT">منصة الاستثمار الوقفي</h1>
-   <p>ادخل برمزك ليُحفظ تقدمك وتكمل من أي جهاز.</p>
-   <form id="gF" autocomplete="off"><label for="gI">رمز المستخدم</label><input id="gI" placeholder="WQF-XXXX-XXXX" inputmode="latin" spellcheck="false" maxlength="16"><button class="p" type="submit" id="gB">دخول</button></form>
+   <div class="gtabs" role="tablist"><button type="button" role="tab" id="tIn" aria-selected="true">لدي رمز</button><button type="button" role="tab" id="tNew" aria-selected="false">أول مرة</button></div>
+   <form id="gF" autocomplete="off"><p id="gP"></p><label for="gI" id="gL"></label><input id="gI" spellcheck="false" maxlength="40" autocapitalize="off"><div id="gX"></div><button class="p" type="submit" id="gB"></button></form>
    <div class="msg" id="gM" role="status"></div>
-   <div class="or">أول مرة؟</div>
-   <button type="button" id="gN">أنشئ رمزاً جديداً</button>
   </div></div>`);
   document.body.appendChild(g);
-  const $=id=>g.querySelector("#"+id),M=$("gM");
-  setTimeout(()=>$("gI").focus(),50);
-  $("gI").addEventListener("input",e=>{const v=fmt(e.target.value);if(v!==e.target.value&&norm(v).length===11)e.target.value=v});
+  const $=id=>g.querySelector("#"+id),M=$("gM");let mode="in";
+  function setMode(m){mode=m;M.textContent="";M.className="msg";
+   $("tIn").setAttribute("aria-selected",String(m==="in"));$("tNew").setAttribute("aria-selected",String(m==="new"));
+   if(m==="in"){$("gP").textContent="اكتب رمزك لتكمل من حيث توقفت، من أي جهاز.";$("gL").textContent="رمزك";$("gI").placeholder="الرمز الذي اخترته";$("gB").textContent="دخول";$("gX").innerHTML=""}
+   else{$("gP").textContent="اختر رمزاً خاصاً بك تدخل به من أي جهاز. اجعله صعب التخمين، فمن يعرفه يرى تقدمك.";$("gL").textContent="اختر رمزك";$("gI").placeholder="مثال: waqf-ahmad-2026";$("gB").textContent="احفظ رمزي وابدأ";
+    $("gX").innerHTML='<p class="ghint">من 6 إلى 40 خانة: حروف عربية أو إنجليزية وأرقام و - _ ، وتُحذف المسافات، ولا فرق بين الحروف الكبيرة والصغيرة.</p><label for="gI2">أعد كتابة الرمز للتأكيد</label><input id="gI2" spellcheck="false" maxlength="40" autocapitalize="off">'+(hasProgress(localData())?'<p class="gnote">سيُنقل تقدمك الموجود على هذا الجهاز إلى هذا الرمز.</p>':"")}
+   $("gI").value="";$("gI").focus()}
+  $("tIn").onclick=()=>setMode("in");$("tNew").onclick=()=>setMode("new");setMode("in");
   $("gF").addEventListener("submit",async e=>{
-   e.preventDefault();const c=fmt($("gI").value);M.className="msg";
-   if(norm(c).length<8){M.textContent="اكتب الرمز كاملاً، مثل WQF-7KQ2-M9XA";return}
-   $("gB").disabled=true;M.textContent="جارٍ التحقق…";M.className="msg ok";
-   try{const d=await getP(c);
-    if(!d){M.className="msg";M.textContent="ما وجدنا هذا الرمز. تأكد منه، أو أنشئ رمزاً جديداً.";$("gB").disabled=false;return}
-    ls.set(LK,JSON.stringify(d));ls.set(CK,c);location.reload();
+   e.preventDefault();const c=norm($("gI").value);M.className="msg";
+   if(!valid(c)){M.textContent=c.length<6?"الرمز قصير: 6 خانات على الأقل.":"استخدم حروفاً وأرقاماً و - _ فقط، دون رموز أخرى.";return}
+   if(mode==="new"&&norm($("gI2").value)!==c){M.textContent="الرمزان غير متطابقين، أعد كتابة التأكيد.";return}
+   $("gB").disabled=true;M.className="msg ok";M.textContent=mode==="in"?"جارٍ التحقق…":"جارٍ حفظ رمزك…";
+   try{
+    if(mode==="in"){const d=await getP(c);
+     if(!d){M.className="msg";M.textContent="ما وجدنا هذا الرمز. تأكد منه، أو اختر «أول مرة» لتنشئ رمزك.";$("gB").disabled=false;return}
+     ls.set(LK,JSON.stringify(d));ls.set(CK,c);location.reload();return}
+    const cur=localData(),data=hasProgress(cur)?cur:{};
+    const ok=await newP(c,data);
+    if(!ok){M.className="msg";M.textContent="هذا الرمز مستخدم، اختر رمزاً آخر.";$("gB").disabled=false;return}
+    ls.set(CK,c);code=c;
+    g.querySelector(".gbox").innerHTML=`${logo}<h1>تم حفظ رمزك</h1><p>ادخل بهذا الرمز من أي جهاز لتكمل تقدمك. لا يمكن استرجاعه إذا نسيته، فاحفظه في مكان آمن.</p>
+     <div class="gcode">${c.replace(/[&<>"']/g,"")}</div><button type="button" id="gCp">نسخ الرمز</button><button type="button" class="p" id="gGo">ابدأ</button>`;
+    g.querySelector("#gCp").onclick=e=>{e.target.textContent=copy(c)?"✓ نُسخ":"انسخه يدوياً من المربع"};
+    g.querySelector("#gGo").onclick=()=>{g.remove();document.documentElement.style.overflow="";badge();setState("ok")};
    }catch(err){M.className="msg";M.textContent="تعذر الاتصال. تحقق من الإنترنت وحاول مجدداً.";$("gB").disabled=false}
-  });
-  $("gN").addEventListener("click",async()=>{
-   const b=$("gN");b.disabled=true;M.className="msg ok";M.textContent="جارٍ إنشاء الرمز…";
-   const cur=localData(),carry=hasProgress(cur),data=carry?cur:{};
-   let c=null;
-   try{for(let i=0;i<4&&!c;i++){const t=newCode();const ex=await getP(t);if(!ex){await putP(t,data);c=t}}}catch(err){}
-   if(!c){M.className="msg";M.textContent="تعذر إنشاء الرمز الآن. حاول بعد قليل.";b.disabled=false;return}
-   ls.set(CK,c);code=c;
-   g.querySelector(".gbox").innerHTML=`${logo}<h1>هذا رمزك</h1><p>احفظه في مكان آمن. تحتاجه لتدخل من جهاز آخر أو بعد مسح المتصفح، ولا يمكن استرجاعه إذا ضاع.</p>
-    <div class="gcode" id="gC">${c}</div>
-    <button type="button" id="gCp">نسخ الرمز</button>
-    ${carry?'<p class="gnote">نُقل تقدمك الموجود على هذا الجهاز إلى هذا الرمز.</p>':""}
-    <button type="button" class="p" id="gGo">حفظته، ابدأ</button>`;
-   g.querySelector("#gCp").onclick=e=>{e.target.textContent=copy(c)?"✓ نُسخ":"انسخه يدوياً من المربع"};
-   g.querySelector("#gGo").onclick=()=>{g.remove();document.documentElement.style.overflow="";badge()};
   });
  }
 
@@ -103,19 +106,19 @@
 
  function badge(){
   const host=document.querySelector(".tb .in");if(!host||host.querySelector(".ucode"))return;
-  const b=el(`<button type="button" class="ucode" aria-label="رمز المستخدم وخيارات الحساب"><i></i><span>${code}</span></button>`);
+  const b=el(`<button type="button" class="ucode" aria-label="رمز المستخدم وخيارات الحساب"><i></i><span></span></button>`);b.querySelector("span").textContent=code;
   const ring=host.querySelector(".ring");host.insertBefore(b,ring?ring.nextSibling:null);
   b.onclick=menu;setState(state);
  }
  function menu(){
   const m=el(`<div class="umenu" role="dialog" aria-modal="true" aria-label="حسابك"><div class="gbox">
    <h1 style="margin-top:0">حسابك</h1><p>تقدمك محفوظ بهذا الرمز. أدخله في أي جهاز لتكمل من حيث توقفت.</p>
-   <div class="gcode">${code}</div>
+   <div class="gcode" id="uC"></div>
    <button type="button" id="uCp">نسخ الرمز</button>
    <button type="button" id="uOut">تسجيل الخروج من هذا الجهاز</button>
    <button type="button" class="p" id="uX">إغلاق</button>
    <div class="msg" id="uM"></div></div></div>`);
-  document.body.appendChild(m);const q=id=>m.querySelector("#"+id);
+  document.body.appendChild(m);const q=id=>m.querySelector("#"+id);q("uC").textContent=code;
   const close=()=>m.remove();
   m.addEventListener("click",e=>{if(e.target===m)close()});
   m.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
