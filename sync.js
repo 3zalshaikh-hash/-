@@ -30,6 +30,7 @@
 .gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef3f0;border-radius:12px;padding:4px;margin:14px 0 16px}
 .gtabs button{margin:0!important;min-height:42px!important;border:0!important;background:transparent!important;color:#5b6b65!important}
 .gtabs button[aria-selected=true]{background:#fff!important;color:#0d4a3b!important;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.gbox button.gskip{border:0;background:none;color:#5b6b65;font-size:14px;font-weight:500;text-decoration:underline;min-height:44px;margin-top:6px}
 .ghint{font-size:13.5px!important;margin:-4px 0 12px!important}
 .gbox input:focus{outline:none;border-color:#c79a2b;box-shadow:0 0 0 3px rgba(199,154,43,.25)}
 .gbox button{font:inherit;font-size:16px;cursor:pointer;min-height:48px;border-radius:12px;width:100%;margin-top:12px;border:1.5px solid #dbe4de;background:#fff;color:#14211d;font-weight:600}
@@ -62,6 +63,7 @@
    <div class="gtabs" role="tablist"><button type="button" role="tab" id="tIn" aria-selected="true">لدي رمز</button><button type="button" role="tab" id="tNew" aria-selected="false">أول مرة</button></div>
    <form id="gF" autocomplete="off"><p id="gP"></p><label for="gI" id="gL"></label><input id="gI" spellcheck="false" maxlength="40" autocapitalize="off"><div id="gX"></div><button class="p" type="submit" id="gB"></button></form>
    <div class="msg" id="gM" role="status"></div>
+   <button type="button" class="gskip" id="gS">المتابعة دون رمز (يُحفظ التقدم على هذا الجهاز فقط)</button>
   </div></div>`);
   document.body.appendChild(g);
   const $=id=>g.querySelector("#"+id),M=$("gM");let mode="in";
@@ -71,6 +73,7 @@
    else{$("gP").textContent="اختر رمزاً خاصاً بك تدخل به من أي جهاز. اجعله صعب التخمين، فمن يعرفه يرى تقدمك.";$("gL").textContent="اختر رمزك";$("gI").placeholder="مثال: waqf-ahmad-2026";$("gB").textContent="احفظ رمزي وابدأ";
     $("gX").innerHTML='<p class="ghint">من 6 إلى 40 خانة: حروف عربية أو إنجليزية وأرقام و - _ ، وتُحذف المسافات، ولا فرق بين الحروف الكبيرة والصغيرة.</p><label for="gI2">أعد كتابة الرمز للتأكيد</label><input id="gI2" spellcheck="false" maxlength="40" autocapitalize="off">'+(hasProgress(localData())?'<p class="gnote">سيُنقل تقدمك الموجود على هذا الجهاز إلى هذا الرمز.</p>':"")}
    $("gI").value="";$("gI").focus()}
+  $("gS").onclick=()=>{try{sessionStorage.setItem("waqfSkip","1")}catch(e){}g.remove();document.documentElement.style.overflow=""};
   $("tIn").onclick=()=>setMode("in");$("tNew").onclick=()=>setMode("new");setMode("in");
   $("gF").addEventListener("submit",async e=>{
    e.preventDefault();const c=norm($("gI").value);M.className="msg";
@@ -142,6 +145,7 @@
  }
 
  const ready=f=>document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();
- if(!code)ready(showGate);
+ let skip=false;try{skip=sessionStorage.getItem("waqfSkip")==="1"}catch(e){}
+ if(!code){if(!skip)ready(showGate)}
  else{ready(()=>setTimeout(()=>{badge();setState(state)},0));pull()}
 })();
